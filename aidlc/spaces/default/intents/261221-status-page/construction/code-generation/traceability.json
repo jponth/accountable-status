@@ -1,0 +1,36 @@
+{
+  "stage": "code-generation",
+  "upstream_ids": [
+    "FR1.1", "FR1.2", "FR1.3", "FR1.4", "FR1.5",
+    "FR2.1", "FR2.2",
+    "FR3.1", "FR3.2", "FR3.3", "FR3.4", "FR3.5",
+    "FR4.1", "FR4.2", "FR4.3",
+    "FR5.1", "FR5.2", "FR5.3",
+    "NFR1", "NFR2", "NFR3", "NFR4", "NFR5"
+  ],
+  "coverage": [
+    { "id": "FR1.1", "status": "OK", "target": "backend/status/runner.py" },
+    { "id": "FR1.2", "status": "OK", "target": "backend/status/checker.py" },
+    { "id": "FR1.3", "status": "OK", "target": "backend/tests/test_checker.py" },
+    { "id": "FR1.4", "status": "OK", "target": "backend/status/db.py" },
+    { "id": "FR1.5", "status": "OK", "target": "backend/status/checker.py" },
+    { "id": "FR2.1", "status": "OK", "target": "backend/status/sample.py" },
+    { "id": "FR2.2", "status": "OK", "target": "backend/status/db.py" },
+    { "id": "FR3.1", "status": "OK", "target": "frontend/src/components.tsx" },
+    { "id": "FR3.2", "status": "OK", "target": "backend/tests/test_stats.py" },
+    { "id": "FR3.3", "status": "OK", "target": "backend/status/stats.py" },
+    { "id": "FR3.4", "status": "OK", "target": "frontend/src/App.test.tsx" },
+    { "id": "FR3.5", "status": "OK", "target": "frontend/src/styles.css" },
+    { "id": "FR4.1", "status": "OK", "target": "backend/tests/test_incidents.py" },
+    { "id": "FR4.2", "status": "OK", "target": "backend/status/incidents.py" },
+    { "id": "FR4.3", "status": "OK", "target": "backend/tests/test_api.py" },
+    { "id": "FR5.1", "status": "OK", "target": "backend/status/sample.py" },
+    { "id": "FR5.2", "status": "OK", "target": "backend/tests/test_sample.py" },
+    { "id": "FR5.3", "status": "OK", "target": "backend/status/cli.py" },
+    { "id": "NFR1", "status": "OK", "target": "pyproject.toml" },
+    { "id": "NFR2", "status": "OK", "target": "scripts/dev.mjs" },
+    { "id": "NFR3", "status": "OK", "target": "e2e/status.spec.ts" },
+    { "id": "NFR4", "status": "OK", "target": "scripts/test.mjs" },
+    { "id": "NFR5", "status": "N/A", "target": "tests use a stub Accountable started and stopped inside the test run, so no real Accountable is started or stopped" }
+  ]
+}
