@@ -16,7 +16,7 @@ CHUNK = 5000
 # Day numbers count from the oldest day (0) to today (89). Today stays green.
 RED_DAYS = {14, 38, 61, 84}
 AMBER_DAYS = {5, 9, 22, 27, 45, 52, 66, 73, 79, 87}
-SINGLE_MISS_DAYS = {2, 18, 33, 49, 70}  # one isolated failed check: still green
+SINGLE_MISS_DAYS = {2, 18, 33, 49, 70}  # one failed check: still green, shown as a one-minute incident
 
 
 def _down_minutes(day_index: int, rng: random.Random) -> set[int]:
@@ -26,11 +26,15 @@ def _down_minutes(day_index: int, rng: random.Random) -> set[int]:
         start = rng.randint(60, 1440 - length - 60)
         return set(range(start, start + length))
     if day_index in AMBER_DAYS:
-        # Isolated failures at least 3 minutes apart, so none of them opens an incident.
+        # 5 to 9 failed minutes in 2 or 3 short runs, each in a slot of its own, so each run is one short incident.
+        total = rng.randint(5, 9)
+        runs = rng.randint(2, 3)
+        slot = 1440 // runs
         minutes: set[int] = set()
-        slot = 1440 // 8
-        for n in range(rng.randint(5, 9)):
-            minutes.add(n * slot + rng.randint(0, slot - 4))
+        for n in range(runs):
+            length = total // runs + (1 if n < total % runs else 0)
+            start = n * slot + rng.randint(0, slot - length - 2)
+            minutes.update(range(start, start + length))
         return minutes
     if day_index in SINGLE_MISS_DAYS:
         return {rng.randint(0, 1439)}

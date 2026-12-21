@@ -1,3 +1,4 @@
+import pytest
 from fastapi.testclient import TestClient
 
 from conftest import FIXED_NOW
@@ -14,6 +15,13 @@ def test_status_response_has_services_bars_chart_and_incidents_newest_first(seed
     opened = [i["opened_at"] for i in body["incidents"]]
     assert len(opened) >= 3 and opened == sorted(opened, reverse=True)
     assert all(i["service_name"] == "Accountable" and i["closed_at"] for i in body["incidents"])
+
+
+def test_a_wrong_incident_setting_stops_startup_and_names_the_variable(engine, monkeypatch):
+    monkeypatch.setenv("STATUS_OPEN_AFTER", "abc")
+    with pytest.raises(RuntimeError, match="STATUS_OPEN_AFTER"):
+        with TestClient(create_app(engine, run_checks=False)):
+            pass
 
 
 def test_endpoint_serves_the_same_shape_and_fills_an_empty_database(engine):

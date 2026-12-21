@@ -1,0 +1,7 @@
+{
+  "stage": "code-generation",
+  "upstream_ids": ["BUG1"],
+  "coverage": [
+    { "id": "BUG1", "status": "OK", "target": "backend/status/incidents.py" }
+  ]
+}

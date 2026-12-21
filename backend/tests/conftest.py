@@ -41,6 +41,13 @@ class StubServer:
         self._server.server_close()
 
 
+@pytest.fixture(autouse=True)
+def clean_incident_settings(monkeypatch):
+    """Remove the incident settings first, so the person's own shell cannot change a result."""
+    monkeypatch.delenv("STATUS_OPEN_AFTER", raising=False)
+    monkeypatch.delenv("STATUS_CLOSE_AFTER", raising=False)
+
+
 @pytest.fixture
 def stub_factory():
     servers: list[StubServer] = []
@@ -71,6 +78,10 @@ def seeded_engine(tmp_path_factory):
     db = make_engine(tmp_path_factory.mktemp("seeded") / "seeded.db")
     init_db(db)
     ensure_services(db)
-    seed_database(db, FIXED_NOW)
+    # Built once for the whole session, so the function-level clean-up fixture does not cover it.
+    with pytest.MonkeyPatch.context() as patch:
+        patch.delenv("STATUS_OPEN_AFTER", raising=False)
+        patch.delenv("STATUS_CLOSE_AFTER", raising=False)
+        seed_database(db, FIXED_NOW)
     yield db
     db.dispose()

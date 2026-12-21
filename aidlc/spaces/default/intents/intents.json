@@ -12,7 +12,15 @@
     "slug": "missing-incident",
     "dirName": "261221-missing-incident",
     "scope": "bugfix",
-    "status": "in-flight",
+    "status": "complete",
     "request": "e8eec1d6"
+  },
+  {
+    "uuid": "01a299cb-d535-7946-bc7c-63d1de2613c0",
+    "slug": "missing-incident",
+    "dirName": "261221-missing-incident",
+    "scope": "bugfix",
+    "status": "in-flight",
+    "request": "6dac1a01"
   }
 ]

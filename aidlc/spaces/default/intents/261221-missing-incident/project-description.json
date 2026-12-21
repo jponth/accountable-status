@@ -1,0 +1,1 @@
+"The Accountable Status app is showing the status (up or down), graph of when it was up or down times, list of closed incidents. But when the Accountable app was down, it did not open a new incident. That appears to be a bug which should be fixed."

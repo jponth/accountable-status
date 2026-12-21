@@ -11,6 +11,7 @@ from sqlalchemy import Engine, select
 from sqlalchemy.exc import SQLAlchemyError
 
 from status.db import check, ensure_services, has_checks, incident, init_db, make_engine, service, utcnow
+from status.incidents import close_after, open_after
 from status.runner import interval_seconds, run_forever
 from status.sample import seed_database
 from status.stats import daily_bars, hourly_response_times
@@ -72,6 +73,8 @@ def create_app(engine: Engine | None = None, run_checks: bool = True) -> FastAPI
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+        open_after()  # a wrong STATUS_OPEN_AFTER or STATUS_CLOSE_AFTER stops the app here
+        close_after()
         db = engine or make_engine()
         init_db(db)
         ensure_services(db)

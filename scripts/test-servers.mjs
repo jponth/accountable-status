@@ -68,6 +68,8 @@ const env = {
   ...process.env,
   STATUS_DB: path.join(dbDir, "status.db"),
   STATUS_CHECK_INTERVAL: "1",
+  STATUS_OPEN_AFTER: "1",
+  STATUS_CLOSE_AFTER: "1",
   STATUS_ACCOUNTABLE_PAGE_URL: `http://127.0.0.1:${ports.stubPage}/`,
   STATUS_ACCOUNTABLE_API_URL: `http://127.0.0.1:${ports.stubApi}/api/meta`,
   STATUS_WEB_PORT: String(ports.web),

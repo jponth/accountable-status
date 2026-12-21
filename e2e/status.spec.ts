@@ -19,7 +19,7 @@ test("first load shows Accountable with 90 bars, the chart and past incidents (N
   await expect(page.locator('[data-testid="incident-row"][data-open="true"]')).toHaveCount(0);
 });
 
-test("three failed checks open an incident (FR4.1)", async ({ page }) => {
+test("a failed check opens an incident", async ({ page }) => {
   await control("down");
   await expect(async () => {
     await page.goto("/");
@@ -29,7 +29,7 @@ test("three failed checks open an incident (FR4.1)", async ({ page }) => {
   await expect(page.getByTestId("service-state")).toHaveText("Down");
 });
 
-test("two good checks close it again (FR4.2)", async ({ page }) => {
+test("a good check closes it again", async ({ page }) => {
   await control("up");
   await expect(async () => {
     await page.goto("/");
